@@ -1,3 +1,8 @@
+import os
+QSS_PATH = os.path.join(os.path.dirname(__file__), "styles.qss")
+self.setStyleSheet(open(QSS_PATH, encoding="utf-8").read())
+
+
 from PyQt5.QtWidgets import (QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
                              QLabel, QTableWidget, QTableWidgetItem, QPushButton,
                              QTabWidget, QHeaderView, QMessageBox)
