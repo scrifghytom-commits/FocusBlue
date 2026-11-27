@@ -1,0 +1,45 @@
+QMainWindow {
+    background-color: #E8F4FD;
+}
+QLabel {
+    color: #1A3A5C;
+    font-family: "Microsoft YaHei";
+}
+QPushButton {
+    background-color: #B3D9F2;
+    border: 1px solid #8FC8E8;
+    border-radius: 6px;
+    padding: 6px 14px;
+    color: #1A3A5C;
+    font-weight: bold;
+}
+QPushButton:hover {
+    background-color: #D4EAFB;
+}
+QTableWidget {
+    background-color: white;
+    alternate-background-color: #F0F8FF;
+    gridline-color: #D0E4F5;
+    border: 1px solid #B3D9F2;
+    border-radius: 4px;
+}
+QHeaderView::section {
+    background-color: #B3D9F2;
+    color: #1A3A5C;
+    padding: 4px;
+    border: none;
+}
+QTabWidget::pane {
+    border: 1px solid #B3D9F2;
+    background-color: #F5FAFE;
+}
+QTabBar::tab {
+    background: #D4EAFB;
+    padding: 8px 16px;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+}
+QTabBar::tab:selected {
+    background: #B3D9F2;
+    font-weight: bold;
+}
