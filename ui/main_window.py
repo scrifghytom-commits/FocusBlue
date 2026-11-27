@@ -1,8 +1,4 @@
 import os
-QSS_PATH = os.path.join(os.path.dirname(__file__), "styles.qss")
-self.setStyleSheet(open(QSS_PATH, encoding="utf-8").read())
-
-
 from PyQt5.QtWidgets import (QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
                              QLabel, QTableWidget, QTableWidgetItem, QPushButton,
                              QTabWidget, QHeaderView, QMessageBox)
@@ -11,12 +7,18 @@ from PyQt5.QtGui import QFont
 from tracker.core import TrackerThread
 from tracker import database
 
+# 获取当前文件所在目录下的 styles.qss
+QSS_PATH = os.path.join(os.path.dirname(__file__), "styles.qss")
+
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("FocusBlue · 软件使用时长统计")
         self.resize(720, 520)
-        self.setStyleSheet(open("ui/styles.qss", encoding="utf-8").read())
+        
+        # 正确的位置：在 __init__ 内部使用 self.setStyleSheet
+        self.setStyleSheet(open(QSS_PATH, encoding="utf-8").read())
+        
         self.tracker = TrackerThread(interval=5)
         self.tracker.start()
         self.init_ui()
